@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games Arena - Catalog</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            min-height: 100vh;
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #6b7280;
+        }
+
+        .main-content {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-navigation {
+            display: flex;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 16px;
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #6b7280;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: #7c3aed;
+            border-radius: 1px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .filters {
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        .filter-input {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .clear-filters {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .clear-filters:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .clear-filters-compact {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            min-width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clear-filters-compact:hover {
+            background: #495057;
+        }
+
+        .tags-group {
+            position: relative;
+        }
+
+        .tags-header {
+            font-size: 0.9rem;
+            color: #495057;
+            padding: 8px 12px;
+            cursor: pointer;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .tags-container {
+            background: white;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 10px;
+            max-height: 180px;
+            overflow-y: auto;
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tags-container.open {
+            display: block;
+        }
+
+        .tag-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            padding: 2px;
+            font-size: 0.85rem;
+        }
+
+        .tag-checkbox:hover {
+            background-color: #f8f9fa;
+        }
+
+        .tag-checkbox input[type="checkbox"] {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .tag-checkbox label {
+            margin: 0;
+            cursor: pointer;
+            color: #495057;
+        }
+
+        .random-selector {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .random-selector:hover {
+            background: #059669;
+        }
+
+        .random-highlight {
+            animation: randomPulse 2s ease-in-out;
+            border: 2px solid #38b2ac !important;
+            box-shadow: 0 0 15px rgba(56, 178, 172, 0.4) !important;
+        }
+
+        @keyframes randomPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(56, 178, 172, 0.4);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 0 0 20px rgba(56, 178, 172, 0.6);
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 30px 30px 20px 30px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #495057;
+            margin: 0;
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #f8f9fa;
+            color: #495057;
+        }
+
+        .modal-body {
+            padding: 20px 30px 30px 30px;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h3 {
+            font-size: 1.3rem;
+            color: #495057;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .modal-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #6c757d;
+        }
+
+        .modal-meta-item i {
+            font-size: 0.9rem;
+            color: #667eea;
+            width: 16px;
+        }
+
+        .modal-meta-value {
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .modal-tag {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .modal-description {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.7;
+            font-size: 1rem;
+            color: #495057;
+        }
+
+        .recommended-punishments {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+        }
+
+        .recommended-punishments h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .punishment-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .punishment-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .punishment-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .punishment-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .punishment-preview {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Game Detail Page Styles */
+        .game-detail-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            z-index: 1500;
+            overflow-y: auto;
+        }
+
+        .game-detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .game-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-button:hover {
+            background: #495057;
+        }
+
+        .game-detail-title {
+            color: #7c3aed;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0;
+            flex: 1;
+        }
+
+        .game-detail-content {
+            background: #fafbfc;
+            border-radius: 6px;
+            padding: 25px;
+            border: 1px solid #e9ecef;
+            margin-bottom: 20px;
+        }
+
+        .game-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .game-detail-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .game-detail-meta-item i {
+            font-size: 0.9rem;
+            color: #495057;
+            width: 16px;
+        }
+
+        .game-detail-meta-value {
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .game-detail-section {
+            margin-bottom: 25px;
+        }
+
+        .game-detail-section h2 {
+            font-size: 0.95rem;
+            color: #6c757d;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .game-detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .game-detail-tag {
+            background: #e6fffa;
+            color: #234e52;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .game-detail-description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: #495057;
+        }
+
+        .collapsible-section {
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .collapsible-header {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #495057;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .collapsible-header:hover {
+            background: #e9ecef;
+        }
+
+        .collapsible-header i {
+            margin-left: auto;
+            transition: transform 0.2s ease;
+            color: #7c3aed;
+        }
+
+        .collapsible-header.open i {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            padding: 15px;
+            display: none;
+        }
+
+        .collapsible-content.open {
+            display: block;
+        }
+
+        .game-links {
+            margin-top: 15px;
+        }
+
+        .game-links h3 {
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .game-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #7c3aed;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+            word-break: break-all;
+        }
+
+        .game-link:hover {
+            background: #ede9fe;
+            border-color: #7c3aed;
+            transform: translateY(-1px);
+        }
+
+        .game-link i {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f9fafb;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        .suggestion-item i {
+            font-size: 0.8rem;
+            color: #f59e0b;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .subtle-suggestion {
+            text-align: right;
+            margin: 15px 0;
+            padding-top: 10px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .suggest-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .suggest-link:hover {
+            color: #7c3aed;
+        }
+
+        .suggest-link i {
+            font-size: 0.7rem;
+        }
+
+        /* About Page Styles */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .about-section {
+            margin-bottom: 30px;
+        }
+
+        .about-section h2 {
+            color: #1f2937;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .about-section h2 i {
+            color: #7c3aed;
+        }
+
+        .about-section h3 {
+            color: #374151;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .about-section h3 i {
+            color: #7c3aed;
+            font-size: 1rem;
+        }
+
+        .about-section p {
+            color: #6b7280;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            color: #6b7280;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: '▶';
+            color: #7c3aed;
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        .contribution-info {
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 15px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .contrib-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+
+        .contrib-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contrib-item i {
+            color: #10b981;
+            font-size: 0.9rem;
+            width: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .feature-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .feature-card i {
+            color: #7c3aed;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card h4 {
+            color: #374151;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .tech-info {
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 15px;
+            border: 1px solid #e5e7eb;
+            margin-top: 10px;
+        }
+
+        .tech-item {
+            color: #374151;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .tech-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .game-recommended-punishments {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+
+        .game-recommended-punishments h2 {
+            color: #6c757d !important;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .punishment-filters {
+            padding: 10px 0;
+            margin-bottom: 15px;
+        }
+
+        .punishment-filters h3 {
+            color: #6c757d;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .punishment-filter-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .punishment-filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .punishment-results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .punishment-count {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .random-punishment-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .random-punishment-btn:hover {
+            background: #059669;
+        }
+
+        .game-punishment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .game-punishment-card {
+            background: #fafbfc;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        .game-punishment-card::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 6px;
+            height: 6px;
+            background: #7c3aed;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .game-punishment-card:hover {
+            border-color: #495057;
+        }
+
+        .game-punishment-card.highlighted {
+            border-color: #38b2ac;
+            background: #f0fdfa;
+            box-shadow: 0 0 12px rgba(56, 178, 172, 0.3);
+        }
+
+        .game-punishment-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .game-punishment-tags {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .game-punishment-tag {
+            background: #f3f4f6;
+            color: #6b7280;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .results-count {
+            font-size: 1.1rem;
+            color: #6c757d;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background: #fafbfc;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .item-card:hover {
+            border-color: #7c3aed;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #7c3aed;
+            margin-bottom: 4px;
+        }
+
+        .item-author {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending_review {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .item-description {
+            color: #6b7280;
+            line-height: 1.5;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .config-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .config-section h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        .config-section p {
+            color: #0277bd;
+            line-height: 1.6;
+        }
+
+        .config-section code {
+            background: #bbdefb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .submission-section {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .submission-section h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .submission-section p {
+            color: #388e3c;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .submission-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .submission-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .submission-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .games-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .punishments-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .submission-note {
+            font-size: 0.9rem;
+            color: #2e7d32 !important;
+            font-style: italic;
+        }
+
+        .compact-contribution {
+            margin-top: 30px;
+            padding: 12px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .compact-contribution p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        .contribute-link {
+            color: #495057;
+            text-decoration: underline;
+            margin-left: 4px;
+        }
+
+        .contribute-link:hover {
+            color: #212529;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+                margin-bottom: 6px;
+            }
+
+            .main-content {
+                border-radius: 8px;
+                margin: 0;
+            }
+
+            .tab-content {
+                padding: 16px;
+            }
+
+            .tab-button {
+                padding: 14px 8px;
+                font-size: 0.9rem;
+            }
+
+            /* Mobile-optimized filters */
+            .filter-row {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-input {
+                width: 100%;
+                padding: 14px 16px;
+                font-size: 16px; /* Prevents zoom on iOS */
+                border-radius: 8px;
+            }
+
+            .tags-header {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+                border-radius: 8px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .tags-header::after {
+                content: '▼';
+                font-size: 0.8rem;
+                color: #7c3aed;
+            }
+
+            .tags-container {
+                position: static;
+                box-shadow: none;
+                border: 1px solid #e5e7eb;
+                max-height: 200px;
+                margin-top: 4px;
+                border-radius: 8px;
+            }
+
+            .clear-filters-compact {
+                width: 100%;
+                margin-top: 12px;
+                padding: 14px;
+                border-radius: 8px;
+                font-size: 0.95rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .item-card {
+                padding: 16px;
+                border-radius: 8px;
+            }
+
+            .results-header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .random-selector {
+                width: 100%;
+                justify-content: center;
+                padding: 14px;
+                border-radius: 8px;
+                font-size: 0.95rem;
+            }
+
+            .suggest-link {
+                text-align: center;
+                padding: 8px;
+            }
+
+            /* Game detail mobile */
+            .game-detail-container {
+                padding: 12px;
+            }
+
+            .game-detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                margin-bottom: 16px;
+                padding: 12px 0;
+            }
+
+            .back-button {
+                padding: 12px 16px;
+                border-radius: 8px;
+            }
+
+            .game-detail-title {
+                font-size: 1.75rem;
+                width: 100%;
+            }
+
+            .game-detail-content {
+                padding: 20px 16px;
+                border-radius: 8px;
+            }
+
+            .game-detail-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .game-punishment-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .punishment-filter-row {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .punishment-filter-group {
+                width: 100%;
+            }
+        }
+
+            .item-meta {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .tags {
+                gap: 6px;
+            }
+
+            .tag {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+            }
+
+            .compact-contribution {
+                margin-top: 30px;
+                padding: 15px;
+            }
+
+            .compact-contribution p {
+                font-size: 0.9rem;
+                line-height: 1.4;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .filter-input {
+                padding: 10px;
+                font-size: 0.95rem;
+            }
+
+            .item-card {
+                padding: 15px;
+            }
+
+            .item-title {
+                font-size: 1.1rem;
+            }
+
+            .tab-button {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+
+            .tab-content {
+                padding: 15px;
+            }
+
+            .filters {
+                padding: 15px;
+            }
+
+            .item-description {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-gamepad"></i> Games Arena</h1>
+            <p>Discover the perfect games and challenges for any occasion</p>
+        </div>
+
+        <div class="main-content">
+            <div class="tab-navigation">
+                <button class="tab-button active" data-tab="games">
+                    <i class="fas fa-dice"></i> Games Catalog
+                </button>
+                <button class="tab-button" data-tab="punishments">
+                    <i class="fas fa-fire"></i> Punishments Catalog
+                </button>
+            </div>
+
+
+            <!-- Games Tab -->
+            <div class="tab-content active" id="games-tab">
+                <div class="filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <input type="text" id="games-name" class="filter-input" placeholder="🔍 Search games...">
+                        </div>
+                        <div class="filter-group">
+                            <input type="number" id="games-people" class="filter-input" placeholder="👥 How many people?" min="1">
+                        </div>
+                        <div class="filter-group tags-group">
+                            <div class="tags-header">🏷️ Tags</div>
+                            <div id="games-tags" class="tags-container"></div>
+                        </div>
+                        <button class="clear-filters-compact" onclick="clearFilters('games')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-header">
+                    <div class="results-count" id="games-count">Loading games...</div>
+                    <div class="header-actions">
+                        <a href="#" id="games-form-link-top" class="suggest-link" target="_blank">
+                            <i class="fas fa-plus"></i>
+                            Add game
+                        </a>
+                        <button class="random-selector" onclick="selectRandomGame()">
+                            <i class="fas fa-dice"></i> Random Game
+                        </button>
+                    </div>
+                </div>
+
+                <div id="games-loading" class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading games from spreadsheet...</p>
+                </div>
+
+                <div id="games-error" class="error-message" style="display: none;"></div>
+
+                <div id="games-results" class="items-grid"></div>
+
+                <!-- Compact Contribution Section for Games -->
+                <div class="compact-contribution">
+                    <p><i class="fas fa-plus-circle"></i> Know a great game? 
+                        <a href="#" id="games-form-link" class="contribute-link" target="_blank">Submit it here!</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Punishments Tab -->
+            <div class="tab-content" id="punishments-tab">
+                <div class="filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <input type="text" id="punishments-name" class="filter-input" placeholder="🔍 Search punishments...">
+                        </div>
+                        <div class="filter-group tags-group">
+                            <div class="tags-header">🏷️ Tags</div>
+                            <div id="punishments-tags" class="tags-container"></div>
+                        </div>
+                        <button class="clear-filters-compact" onclick="clearFilters('punishments')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-header">
+                    <div class="results-count" id="punishments-count">Loading punishments...</div>
+                    <div class="header-actions">
+                        <a href="#" id="punishments-form-link-top" class="suggest-link" target="_blank">
+                            <i class="fas fa-plus"></i>
+                            Add punishment
+                        </a>
+                        <button class="random-selector" onclick="selectRandomPunishment()">
+                            <i class="fas fa-fire"></i> Random Punishment
+                        </button>
+                    </div>
+                </div>
+
+                <div id="punishments-loading" class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading punishments from spreadsheet...</p>
+                </div>
+
+                <div id="punishments-error" class="error-message" style="display: none;"></div>
+
+                <div id="punishments-results" class="items-grid"></div>
+
+                <!-- Compact Contribution Section for Punishments -->
+                <div class="compact-contribution">
+                    <p><i class="fas fa-fire"></i> Have a creative punishment? 
+                        <a href="#" id="punishments-form-link" class="contribute-link" target="_blank">Add it here!</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-gamepad"></i> About Games Arena</h3>
+                <p>A community-driven catalog for discovering the perfect games and challenges for any group occasion. Built with modern web technologies and powered by Google Sheets for easy content management.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-users"></i> Community</h4>
+                <ul class="footer-list">
+                    <li>Submit games and punishments</li>
+                    <li>Suggest improvements</li>
+                    <li>Share your experiences</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-cog"></i> Features</h4>
+                <ul class="footer-list">
+                    <li>Smart filtering & search</li>
+                    <li>Random selection</li>
+                    <li>Shareable URLs</li>
+                    <li>Mobile responsive</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-code"></i> Tech</h4>
+                <ul class="footer-list">
+                    <li>Google Sheets integration</li>
+                    <li>Static web app</li>
+                    <li>No server required</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Games Arena. Built for the community, by the community.</p>
+        </div>
+    </footer>
+
+    <!-- Game Detail Page -->
+    <div class="game-detail-page" id="gameDetailPage" style="display: none;">
+        <div class="game-detail-container">
+            <div class="game-detail-header">
+                <button class="back-button" onclick="goBackToList()">
+                    <i class="fas fa-arrow-left"></i> Back to Games
+                </button>
+                <h1 class="game-detail-title" id="gameDetailTitle"></h1>
+            </div>
+            <div class="game-detail-content" id="gameDetailContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for punishment details only -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - Update this with your Google Sheet ID
+        const SPREADSHEET_ID = '1Zgd_10p1FJFlY1kP_dH-SmE05qPNj2LHEzFcXKu8ZLY';
+        
+        // Form URLs - Update these with your Google Form URLs
+        const GAMES_FORM_URL = 'https://forms.gle/j8NbX4aSaogdEQtK9';
+        const PUNISHMENTS_FORM_URL = 'https://forms.gle/mkZs7mGZ2zJ9NoTQ7';
+        
+        // Global data storage
+        let gamesData = [];
+        let punishmentsData = [];
+        let filteredGamesData = [];
+        let filteredPunishmentsData = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTabs();
+            initializeFilters();
+            initializeFormLinks();
+            initializeURLRouting();
+            loadData();
+        });
+
+        // URL routing and state management
+        function initializeURLRouting() {
+            // Handle browser back/forward buttons
+            window.addEventListener('popstate', handleURLChange);
+            
+            // Handle initial URL on page load
+            handleURLChange();
+        }
+
+        function handleURLChange() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hash = window.location.hash.substring(1);
+            
+            // Handle tab switching
+            const tab = urlParams.get('tab') || 'games';
+            switchToTab(tab);
+            
+            // Handle game detail view
+            const gameId = urlParams.get('game');
+            if (gameId) {
+                // Wait for data to load before showing game
+                if (gamesData.length > 0) {
+                    showGameFromURL(gameId);
+                } else {
+                    // Data not loaded yet, wait for it
+                    setTimeout(() => handleURLChange(), 500);
+                }
+                return;
+            }
+            
+            // Handle filters
+            applyFiltersFromURL(urlParams);
+            
+            // Ensure we're showing the main view
+            showMainView();
+        }
+
+        function switchToTab(tabName) {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            const targetButton = document.querySelector(`[data-tab="${tabName}"]`);
+            const targetContent = document.getElementById(`${tabName}-tab`);
+            
+            if (targetButton && targetContent) {
+                targetButton.classList.add('active');
+                targetContent.classList.add('active');
+            }
+        }
+
+        function showGameFromURL(gameId) {
+            const game = gamesData.find(g => generateGameId(g) === gameId);
+            if (game) {
+                showGameDetailPage(game);
+            } else {
+                // Game not found, go back to main view
+                updateURL({ tab: 'games' });
+                showMainView();
+            }
+        }
+
+        function generateGameId(game) {
+            // Create a URL-safe ID from game name and author
+            const name = game.Name || '';
+            const author = game.author || '';
+            return (name + '-' + author)
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+        }
+
+        function applyFiltersFromURL(urlParams) {
+            // Apply games filters
+            const gamesName = urlParams.get('games-name') || '';
+            const gamesPeople = urlParams.get('games-people') || '';
+            const gamesTags = urlParams.get('games-tags') || '';
+            
+            if (document.getElementById('games-name')) {
+                document.getElementById('games-name').value = gamesName;
+            }
+            if (document.getElementById('games-people')) {
+                document.getElementById('games-people').value = gamesPeople;
+            }
+            
+            // Apply punishment filters
+            const punishmentsName = urlParams.get('punishments-name') || '';
+            const punishmentsTags = urlParams.get('punishments-tags') || '';
+            
+            if (document.getElementById('punishments-name')) {
+                document.getElementById('punishments-name').value = punishmentsName;
+            }
+            
+            // Apply game page punishment filters
+            const punishmentSearch = urlParams.get('punishment-search') || '';
+            const punishmentTagsInGame = urlParams.get('punishment-tags') || '';
+            
+            if (document.getElementById('game-punishment-search')) {
+                document.getElementById('game-punishment-search').value = punishmentSearch;
+            }
+            
+            // Apply tag selections (will be handled after data loads)
+            setTimeout(() => {
+                applyTagFiltersFromURL(gamesTags, punishmentsTags, punishmentTagsInGame);
+            }, 100);
+        }
+
+        function applyTagFiltersFromURL(gamesTags, punishmentsTags, punishmentTagsInGame) {
+            if (gamesTags) {
+                const selectedGameTags = gamesTags.split(',');
+                const gamesTagsContainer = document.getElementById('games-tags');
+                if (gamesTagsContainer) {
+                    selectedGameTags.forEach(tag => {
+                        const checkbox = gamesTagsContainer.querySelector(`input[value="${tag}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+            
+            if (punishmentsTags) {
+                const selectedPunishmentTags = punishmentsTags.split(',');
+                const punishmentsTagsContainer = document.getElementById('punishments-tags');
+                if (punishmentsTagsContainer) {
+                    selectedPunishmentTags.forEach(tag => {
+                        const checkbox = punishmentsTagsContainer.querySelector(`input[value="${tag}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+
+            if (punishmentTagsInGame) {
+                const selectedGamePunishmentTags = punishmentTagsInGame.split(',');
+                const gamePunishmentTagsContainer = document.getElementById('game-punishment-tags');
+                if (gamePunishmentTagsContainer) {
+                    selectedGamePunishmentTags.forEach(tag => {
+                        const checkbox = gamePunishmentTagsContainer.querySelector(`input[value="${tag}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+            
+            // Apply filters
+            filterGames();
+            filterPunishments();
+            if (currentGame) filterGamePunishments();
+        }
+
+        function updateURL(params) {
+            const url = new URL(window.location);
+            
+            // Clear existing params
+            url.search = '';
+            
+            // Add new params
+            Object.keys(params).forEach(key => {
+                if (params[key]) {
+                    url.searchParams.set(key, params[key]);
+                }
+            });
+            
+            // Update URL without page reload
+            window.history.pushState({}, '', url.toString());
+        }
+
+        function showMainView() {
+            const mainContent = document.querySelector('.container');
+            const detailPage = document.getElementById('gameDetailPage');
+            
+            detailPage.style.display = 'none';
+            mainContent.style.display = 'block';
+        }
+
+        // Initialize form links
+        function initializeFormLinks() {
+            const gamesFormLinks = [
+                document.getElementById('games-form-link'),
+                document.getElementById('games-form-link-top')
+            ];
+            const punishmentsFormLinks = [
+                document.getElementById('punishments-form-link'),
+                document.getElementById('punishments-form-link-top')
+            ];
+            
+            gamesFormLinks.forEach(link => {
+                if (link) {
+                    if (GAMES_FORM_URL !== 'YOUR_GAMES_FORM_URL_HERE') {
+                        link.href = GAMES_FORM_URL;
+                    } else {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            alert('Please configure the GAMES_FORM_URL in the JavaScript code with your Google Form URL.');
+                        });
+                    }
+                }
+            });
+            
+            punishmentsFormLinks.forEach(link => {
+                if (link) {
+                    if (PUNISHMENTS_FORM_URL !== 'YOUR_PUNISHMENTS_FORM_URL_HERE') {
+                        link.href = PUNISHMENTS_FORM_URL;
+                    } else {
+                        link.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            alert('Please configure the PUNISHMENTS_FORM_URL in the JavaScript code with your Google Form URL.');
+                        });
+                    }
+                }
+            });
+        }
+
+        // Tab functionality
+        function initializeTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTab = this.dataset.tab;
+                    
+                    // Update URL to reflect tab change
+                    updateURL({ tab: targetTab });
+                    
+                    // Switch to the tab
+                    switchToTab(targetTab);
+                });
+            });
+        }
+
+        // Filter functionality
+        function initializeFilters() {
+            // Games filters
+            ['games-name', 'games-people'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', () => filterGames());
+                }
+            });
+
+            // Punishments filters
+            const punishmentsName = document.getElementById('punishments-name');
+            if (punishmentsName) {
+                punishmentsName.addEventListener('input', () => filterPunishments());
+            }
+
+            // Initialize tag dropdowns
+            initializeTagDropdowns();
+        }
+
+        // Initialize tag dropdown functionality
+        function initializeTagDropdowns() {
+            // Games tags dropdown
+            const gamesTagsHeader = document.querySelector('#games-tab .tags-header');
+            const gamesTagsContainer = document.getElementById('games-tags');
+            
+            if (gamesTagsHeader && gamesTagsContainer) {
+                gamesTagsHeader.addEventListener('click', () => {
+                    gamesTagsContainer.classList.toggle('open');
+                });
+            }
+
+            // Punishments tags dropdown
+            const punishmentsTagsHeader = document.querySelector('#punishments-tab .tags-header');
+            const punishmentsTagsContainer = document.getElementById('punishments-tags');
+            
+            if (punishmentsTagsHeader && punishmentsTagsContainer) {
+                punishmentsTagsHeader.addEventListener('click', () => {
+                    punishmentsTagsContainer.classList.toggle('open');
+                });
+            }
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.tags-group')) {
+                    document.querySelectorAll('.tags-container').forEach(container => {
+                        container.classList.remove('open');
+                    });
+                }
+            });
+        }
+
+        // Load data from Google Sheets
+        async function loadData() {
+            if (SPREADSHEET_ID === 'YOUR_SPREADSHEET_ID_HERE') {
+                showError('games', 'Please configure your Google Spreadsheet ID in the JavaScript code.');
+                showError('punishments', 'Please configure your Google Spreadsheet ID in the JavaScript code.');
+                return;
+            }
+
+            try {
+                await Promise.all([
+                    loadGamesData(),
+                    loadPunishmentsData()
+                ]);
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showError('games', 'Failed to load data. Please check your spreadsheet configuration.');
+                showError('punishments', 'Failed to load data. Please check your spreadsheet configuration.');
+            }
+        }
+
+        async function loadGamesData() {
+            try {
+                // Try CSV export first (simpler, no API key needed)
+                const csvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=1051625107`;
+                const response = await fetch(csvUrl);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch games data');
+                }
+
+                const csvText = await response.text();
+                const csvData = parseCSV(csvText);
+                const allGamesData = parseGamesData(csvData);
+                // Only show approved games
+                gamesData = allGamesData.filter(game => game.status === 'approved');
+                filteredGamesData = [...gamesData];
+                
+                // Populate tags dropdown
+                populateTagsDropdown('games', gamesData);
+                
+                hideLoading('games');
+                renderGames();
+                updateGamesCount();
+            } catch (error) {
+                console.error('Error loading games:', error);
+                hideLoading('games');
+                // For demo purposes, use sample data
+                const allSampleGames = getSampleGamesData();
+                gamesData = allSampleGames.filter(game => game.status === 'approved');
+                filteredGamesData = [...gamesData];
+                populateTagsDropdown('games', gamesData);
+                renderGames();
+                updateGamesCount();
+                showError('games', 'Could not load live data. Using sample data. Make sure your spreadsheet is publicly viewable.');
+            }
+        }
+
+        async function loadPunishmentsData() {
+            try {
+                // Use the correct GID for the Punishment sheet
+                const csvUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=376360853`;
+                const response = await fetch(csvUrl);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch punishments data');
+                }
+
+                const csvText = await response.text();
+                console.log('Punishments CSV loaded successfully from:', csvUrl);
+                console.log('First 200 chars of CSV:', csvText.substring(0, 200));
+                
+                const csvData = parseCSV(csvText);
+                const allPunishmentsData = parsePunishmentsData(csvData);
+                console.log('Parsed punishments data:', allPunishmentsData.length, 'total entries');
+                
+                // Only show approved punishments
+                punishmentsData = allPunishmentsData.filter(punishment => punishment.status === 'approved');
+                console.log('Approved punishments:', punishmentsData.length, 'entries');
+                filteredPunishmentsData = [...punishmentsData];
+                
+                // Populate tags dropdown
+                populateTagsDropdown('punishments', punishmentsData);
+                
+                hideLoading('punishments');
+                renderPunishments();
+                updatePunishmentsCount();
+            } catch (error) {
+                console.error('Error loading punishments:', error);
+                hideLoading('punishments');
+                // For demo purposes, use sample data
+                const allSamplePunishments = getSamplePunishmentsData();
+                punishmentsData = allSamplePunishments.filter(punishment => punishment.status === 'approved');
+                filteredPunishmentsData = [...punishmentsData];
+                populateTagsDropdown('punishments', punishmentsData);
+                renderPunishments();
+                updatePunishmentsCount();
+                showError('punishments', 'Could not load live data. Using sample data. Make sure your spreadsheet is publicly viewable.');
+            }
+        }
+
+        // Enhanced CSV parsing function to handle newlines and quotes properly
+        function parseCSV(csvText) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            let row = [];
+            
+            // Clean up the CSV text first
+            csvText = csvText.trim();
+            
+            for (let i = 0; i < csvText.length; i++) {
+                const char = csvText[i];
+                const nextChar = csvText[i + 1];
+                
+                if (char === '"') {
+                    if (inQuotes && nextChar === '"') {
+                        // Escaped quote - add one quote and skip next
+                        current += '"';
+                        i++; // Skip the next quote
+                    } else {
+                        // Toggle quote state
+                        inQuotes = !inQuotes;
+                    }
+                } else if (char === ',' && !inQuotes) {
+                    // End of field
+                    row.push(current.trim().replace(/^"|"$/g, '')); // Remove surrounding quotes
+                    current = '';
+                } else if ((char === '\n' || char === '\r') && !inQuotes) {
+                    // End of row (only if not inside quotes)
+                    if (current.trim() || row.length > 0) {
+                        row.push(current.trim().replace(/^"|"$/g, ''));
+                        if (row.some(cell => cell.length > 0)) { // Only add non-empty rows
+                            result.push(row);
+                        }
+                        row = [];
+                        current = '';
+                    }
+                } else if (char === '\n' && inQuotes) {
+                    // Newline inside quotes - preserve as part of content but replace with space for cleaner display
+                    current += ' ';
+                } else if (char !== '\r') {
+                    // Regular character (skip carriage returns)
+                    current += char;
+                }
+            }
+            
+            // Handle last field/row
+            if (current.trim() || row.length > 0) {
+                row.push(current.trim().replace(/^"|"$/g, ''));
+                if (row.some(cell => cell.length > 0)) {
+                    result.push(row);
+                }
+            }
+            
+            console.log('Parsed CSV rows:', result.length);
+            console.log('First few rows:', result.slice(0, 3));
+            
+            return result;
+        }
+
+        // Parse data functions
+        function parseGamesData(rows) {
+            if (rows.length < 2) return [];
+            
+            const headers = rows[0];
+            return rows.slice(1).map(row => {
+                const game = {};
+                headers.forEach((header, index) => {
+                    const value = row[index] || '';
+                    
+                    // Map Google Forms column names to our expected format
+                    let mappedHeader = header;
+                    if (header.includes("name of the game")) {
+                        mappedHeader = "Name";
+                    } else if (header.includes("Your Name/Handle")) {
+                        mappedHeader = "author";
+                    } else if (header.includes("minimum number of people")) {
+                        mappedHeader = "Num of people min";
+                    } else if (header.includes("maximum number of people")) {
+                        mappedHeader = "Num of people maximum";
+                    } else if (header.includes("Game Tags") || header.includes("Additional Tags")) {
+                        mappedHeader = "tags";
+                    } else if (header.includes("How do you play")) {
+                        mappedHeader = "Description";
+                    } else if (header.includes("Timestamp")) {
+                        mappedHeader = "date added";
+                    } else if (header.toLowerCase() === "links") {
+                        mappedHeader = "Links";
+                    } else if (header.toLowerCase().includes("additional links")) {
+                        mappedHeader = "Additional Links";
+                    } else if (header.toLowerCase().includes("suggestions")) {
+                        mappedHeader = "Suggestions";
+                    } else if (header.toLowerCase().includes("need punishments")) {
+                        mappedHeader = "Need punishments";
+                    } else if (header.toLowerCase().includes("status")) {
+                        mappedHeader = "status";
+                    }
+                    
+                    // Process the value based on the mapped header
+                    switch (mappedHeader.toLowerCase()) {
+                        case 'tags':
+                            // Handle both main tags and additional tags
+                            if (header.includes("Game Tags")) {
+                                // Clean newlines and split tags
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                game.tags = cleanValue ? cleanValue.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0) : [];
+                            } else if (header.includes("Additional Tags") && value) {
+                                // Merge additional tags with existing tags
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                const additionalTags = cleanValue.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+                                game.tags = (game.tags || []).concat(additionalTags);
+                            }
+                            break;
+                        case 'num of people min':
+                        case 'num of people maximum':
+                            game[mappedHeader] = value ? parseInt(value) : null;
+                            break;
+                        case 'date added':
+                            // Convert timestamp to date format
+                            if (value) {
+                                const date = new Date(value);
+                                game[mappedHeader] = date.toISOString().split('T')[0];
+                            }
+                            break;
+                        case 'links':
+                            // Parse main Links column
+                            if (value && value.trim()) {
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                game.Links = cleanValue.split(',').map(item => item.trim()).filter(item => item.length > 0);
+                            } else {
+                                game.Links = [];
+                            }
+                            break;
+                        case 'additional links':
+                            // Parse Additional Links using "|" separator and merge with main Links
+                            if (value && value.trim()) {
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                const additionalLinks = cleanValue.split('|').map(item => item.trim()).filter(item => item.length > 0);
+                                game.Links = (game.Links || []).concat(additionalLinks);
+                            }
+                            break;
+                        case 'suggestions':
+                            // Parse suggestions using "|" separator
+                            if (value && value.trim()) {
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                game.Suggestions = cleanValue.split('|').map(item => item.trim()).filter(item => item.length > 0);
+                            } else {
+                                game.Suggestions = [];
+                            }
+                            break;
+                        default:
+                            if (mappedHeader !== 'tags') { // Don't overwrite tags
+                                // Clean up any remaining newlines or extra whitespace
+                                game[mappedHeader] = value.replace(/\n/g, ' ').replace(/\r/g, '').replace(/\s+/g, ' ').trim();
+                            }
+                    }
+                });
+                
+                return game;
+            }).filter(game => game.Name); // Filter out empty rows
+        }
+
+        function parsePunishmentsData(rows) {
+            if (rows.length < 2) return [];
+            
+            const headers = rows[0];
+            return rows.slice(1).map(row => {
+                const punishment = {};
+                headers.forEach((header, index) => {
+                    const value = row[index] || '';
+                    
+                    // Map Google Forms column names to our expected format
+                    let mappedHeader = header;
+                    if (header.includes("name of this punishment") || header.includes("Punishment/Challenge Name")) {
+                        mappedHeader = "Name";
+                    } else if (header.includes("Your Name/Handle")) {
+                        mappedHeader = "author";
+                    } else if (header.includes("Punishment Tags") || header.includes("Additional Tags")) {
+                        mappedHeader = "tags";
+                    } else if (header.includes("Punishment Description") || header.includes("Describe exactly what")) {
+                        mappedHeader = "Description";
+                    } else if (header.includes("Timestamp")) {
+                        mappedHeader = "date added";
+                    } else if (header.toLowerCase().includes("status")) {
+                        mappedHeader = "status";
+                    }
+                    
+                    // Process the value based on the mapped header
+                    switch (mappedHeader.toLowerCase()) {
+                        case 'tags':
+                            // Handle both main tags and additional tags
+                            if (header.includes("Punishment Tags")) {
+                                // Clean newlines and split tags
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                punishment.tags = cleanValue ? cleanValue.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0) : [];
+                            } else if (header.includes("Additional Tags") && value) {
+                                // Merge additional tags with existing tags
+                                const cleanValue = value.replace(/\n/g, ' ').replace(/\r/g, '').trim();
+                                const additionalTags = cleanValue.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+                                punishment.tags = (punishment.tags || []).concat(additionalTags);
+                            }
+                            break;
+                        case 'date added':
+                            // Convert timestamp to date format
+                            if (value) {
+                                const date = new Date(value);
+                                punishment[mappedHeader] = date.toISOString().split('T')[0];
+                            }
+                            break;
+                        default:
+                            if (mappedHeader !== 'tags') { // Don't overwrite tags
+                                // Clean up any remaining newlines or extra whitespace
+                                punishment[mappedHeader] = value.replace(/\n/g, ' ').replace(/\r/g, '').replace(/\s+/g, ' ').trim();
+                            }
+                    }
+                });
+                
+                return punishment;
+            }).filter(punishment => punishment.Name); // Filter out empty rows
+        }
+
+        // Sample data for demonstration
+        function getSampleGamesData() {
+            return [
+                {
+                    Name: "Charades",
+                    author: "Classic Game",
+                    "date added": "2024-01-15",
+                    status: "approved",
+                    "Num of people min": 4,
+                    "Num of people maximum": 12,
+                    tags: ["offline", "acting", "party", "quick"],
+                    Links: ["https://en.wikipedia.org/wiki/Charades", "https://www.wikihow.com/Play-Charades", "https://www.charades-ideas.com"],
+                    Suggestions: ["Try themed categories like movies or books", "Use a timer for added pressure", "Create custom word lists for your group"],
+                    "Need punishments": "Yes",
+                    Description: "Act out words or phrases without speaking while others guess what you're trying to convey."
+                },
+                {
+                    Name: "Among Us",
+                    author: "InnerSloth",
+                    "date added": "2024-01-16",
+                    status: "approved",
+                    "Num of people min": 4,
+                    "Num of people maximum": 10,
+                    tags: ["online", "strategy", "deception", "mobile"],
+                    Links: ["https://www.innersloth.com/games/among-us/", "https://store.steampowered.com/app/945360/Among_Us/", "https://amongus.fandom.com"],
+                    Suggestions: ["Use voice chat for better coordination", "Try different maps for variety", "Create house rules for more fun"],
+                    "Need punishments": "No",
+                    Description: "Work together to complete tasks while trying to identify the impostor among the crew."
+                },
+                {
+                    Name: "Werewolf",
+                    author: "Traditional",
+                    "date added": "2024-01-17",
+                    status: "approved",
+                    "Num of people min": 6,
+                    "Num of people maximum": 20,
+                    tags: ["offline", "strategy", "social", "elimination"],
+                    Links: ["https://en.wikipedia.org/wiki/Mafia_(party_game)", "https://mafia.gg"],
+                    Suggestions: ["Add special roles for more complexity", "Use playing cards to assign roles", "Set time limits for discussions"],
+                    "Need punishments": "Yes",
+                    Description: "Village tries to eliminate werewolves during the day, while werewolves eliminate villagers at night."
+                }
+            ];
+        }
+
+        function getSamplePunishmentsData() {
+            return [
+                {
+                    Name: "Sing a Song",
+                    author: "Party Classic",
+                    "date added": "2024-01-15",
+                    status: "approved",
+                    tags: ["embarrassing", "public", "harmless"],
+                    Description: "Sing your favorite song in front of everyone, with full enthusiasm and gestures."
+                },
+                {
+                    Name: "Truth or Dare Question",
+                    author: "Traditional",
+                    "date added": "2024-01-16",
+                    status: "approved",
+                    tags: ["online", "offline", "revealing", "mild"],
+                    Description: "Answer a personal question honestly that others get to choose."
+                },
+                {
+                    Name: "Cold Water Challenge",
+                    author: "Outdoor Fun",
+                    "date added": "2024-01-17",
+                    status: "pending_review",
+                    tags: ["risky", "outdoor", "physical", "intense"],
+                    Description: "Pour a bucket of cold water over your head (weather permitting)."
+                }
+            ];
+        }
+
+        // Populate tags dropdown
+        function populateTagsDropdown(type, data) {
+            const allTags = new Set();
+            data.forEach(item => {
+                if (item.tags && Array.isArray(item.tags)) {
+                    item.tags.forEach(tag => {
+                        if (tag.trim()) {
+                            allTags.add(tag.trim().toLowerCase());
+                        }
+                    });
+                }
+            });
+
+            const sortedTags = Array.from(allTags).sort();
+            const container = document.getElementById(`${type}-tags`);
+            
+            if (container) {
+                // Clear existing checkboxes
+                container.innerHTML = '';
+                
+                // Add tag checkboxes
+                sortedTags.forEach(tag => {
+                    const checkboxDiv = document.createElement('div');
+                    checkboxDiv.className = 'tag-checkbox';
+                    
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.id = `${type}-tag-${tag}`;
+                    checkbox.value = tag;
+                    checkbox.addEventListener('change', () => {
+                        if (type === 'games') {
+                            filterGames();
+                        } else {
+                            filterPunishments();
+                        }
+                    });
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `${type}-tag-${tag}`;
+                    label.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
+                    
+                    checkboxDiv.appendChild(checkbox);
+                    checkboxDiv.appendChild(label);
+                    container.appendChild(checkboxDiv);
+                });
+            }
+        }
+
+        // Filter functions
+        function filterGames() {
+            const name = document.getElementById('games-name').value;
+            const people = document.getElementById('games-people').value;
+            const tagsContainer = document.getElementById('games-tags');
+            const selectedTags = Array.from(tagsContainer.querySelectorAll('input[type="checkbox"]:checked'))
+                .map(checkbox => checkbox.value.toLowerCase());
+
+            // Update URL with current filters
+            const urlParams = { tab: 'games' };
+            if (name) urlParams['games-name'] = name;
+            if (people) urlParams['games-people'] = people;
+            if (selectedTags.length > 0) urlParams['games-tags'] = selectedTags.join(',');
+            updateURL(urlParams);
+
+            const nameLower = name.toLowerCase();
+            const peopleNum = parseInt(people) || null;
+
+            filteredGamesData = gamesData.filter(game => {
+                const matchesName = !nameLower || game.Name.toLowerCase().includes(nameLower);
+                
+                // Check if the game can accommodate the specified number of people
+                const matchesPeople = !peopleNum || (
+                    (!game["Num of people min"] || peopleNum >= game["Num of people min"]) &&
+                    (!game["Num of people maximum"] || peopleNum <= game["Num of people maximum"])
+                );
+                
+                // Check if game has all selected tags
+                const matchesTags = selectedTags.length === 0 || selectedTags.every(selectedTag => 
+                    game.tags && game.tags.some(gameTag => gameTag.toLowerCase().includes(selectedTag))
+                );
+
+                return matchesName && matchesPeople && matchesTags;
+            });
+
+            renderGames();
+            updateGamesCount();
+        }
+
+        function filterPunishments() {
+            const name = document.getElementById('punishments-name').value;
+            const tagsContainer = document.getElementById('punishments-tags');
+            const selectedTags = Array.from(tagsContainer.querySelectorAll('input[type="checkbox"]:checked'))
+                .map(checkbox => checkbox.value.toLowerCase());
+
+            // Update URL with current filters
+            const urlParams = { tab: 'punishments' };
+            if (name) urlParams['punishments-name'] = name;
+            if (selectedTags.length > 0) urlParams['punishments-tags'] = selectedTags.join(',');
+            updateURL(urlParams);
+
+            const nameLower = name.toLowerCase();
+
+            filteredPunishmentsData = punishmentsData.filter(punishment => {
+                const matchesName = !nameLower || punishment.Name.toLowerCase().includes(nameLower);
+                
+                // Check if punishment has all selected tags
+                const matchesTags = selectedTags.length === 0 || selectedTags.every(selectedTag => 
+                    punishment.tags && punishment.tags.some(punishmentTag => punishmentTag.toLowerCase().includes(selectedTag))
+                );
+
+                return matchesName && matchesTags;
+            });
+
+            renderPunishments();
+            updatePunishmentsCount();
+        }
+
+        // Clear filters
+        function clearFilters(type) {
+            if (type === 'games') {
+                document.getElementById('games-name').value = '';
+                document.getElementById('games-people').value = '';
+                const tagsContainer = document.getElementById('games-tags');
+                tagsContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                tagsContainer.classList.remove('open');
+                
+                // Update URL to clear filters
+                updateURL({ tab: 'games' });
+                filterGames();
+            } else if (type === 'punishments') {
+                document.getElementById('punishments-name').value = '';
+                const tagsContainer = document.getElementById('punishments-tags');
+                tagsContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                tagsContainer.classList.remove('open');
+                
+                // Update URL to clear filters
+                updateURL({ tab: 'punishments' });
+                filterPunishments();
+            }
+        }
+
+        // Random selection functions
+        function selectRandomGame() {
+            if (filteredGamesData.length === 0) {
+                alert('No games match your current filters. Try adjusting your search criteria.');
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * filteredGamesData.length);
+            const randomGame = filteredGamesData[randomIndex];
+            
+            // Scroll to and highlight the random game
+            highlightRandomItem('games', randomGame, randomIndex);
+        }
+
+        function selectRandomPunishment() {
+            if (filteredPunishmentsData.length === 0) {
+                alert('No punishments match your current filters. Try adjusting your search criteria.');
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * filteredPunishmentsData.length);
+            const randomPunishment = filteredPunishmentsData[randomIndex];
+            
+            // Scroll to and highlight the random punishment
+            highlightRandomItem('punishments', randomPunishment, randomIndex);
+        }
+
+        function highlightRandomItem(type, item, index) {
+            const container = document.getElementById(`${type}-results`);
+            const cards = container.querySelectorAll('.item-card');
+            
+            if (cards[index]) {
+                // Remove any existing highlights
+                cards.forEach(card => card.classList.remove('random-highlight'));
+                
+                // Add highlight to the random item
+                cards[index].classList.add('random-highlight');
+                
+                // Scroll to the item
+                cards[index].scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+                
+                // Remove highlight after animation
+                setTimeout(() => {
+                    cards[index].classList.remove('random-highlight');
+                }, 2000);
+            }
+        }
+
+        // Render functions
+        function renderGames() {
+            const container = document.getElementById('games-results');
+            container.innerHTML = '';
+
+            filteredGamesData.forEach(game => {
+                const card = createGameCard(game);
+                container.appendChild(card);
+            });
+        }
+
+        function renderPunishments() {
+            const container = document.getElementById('punishments-results');
+            container.innerHTML = '';
+
+            filteredPunishmentsData.forEach(punishment => {
+                const card = createPunishmentCard(punishment);
+                container.appendChild(card);
+            });
+        }
+
+        function createGameCard(game) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.addEventListener('click', () => {
+                const gameId = generateGameId(game);
+                updateURL({ tab: 'games', game: gameId });
+                showGameDetailPage(game);
+            });
+            
+            const peopleRange = game["Num of people min"] && game["Num of people maximum"] 
+                ? `${game["Num of people min"]}-${game["Num of people maximum"]} people`
+                : game["Num of people min"] 
+                    ? `${game["Num of people min"]}+ people`
+                    : game["Num of people maximum"]
+                        ? `Up to ${game["Num of people maximum"]} people`
+                        : 'Any number of people';
+
+            // Truncate description for card view
+            const shortDescription = game.Description && game.Description.length > 120 
+                ? game.Description.substring(0, 120) + '...'
+                : game.Description || 'No description available.';
+
+            card.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <div class="item-title">${game.Name}</div>
+                        <div class="item-author">by ${game.author || 'Unknown'}</div>
+                    </div>
+                </div>
+                <div class="item-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>${peopleRange}</span>
+                    </div>
+                </div>
+                <div class="tags">
+                    ${game.tags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    ${game.tags.length > 3 ? `<span class="tag">+${game.tags.length - 3} more</span>` : ''}
+                </div>
+                <div class="item-description">${shortDescription}</div>
+                <div style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #6c757d;">
+                    <i class="fas fa-mouse-pointer"></i> Click for details
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function createPunishmentCard(punishment) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.addEventListener('click', () => showPunishmentModal(punishment));
+
+            // Truncate description for card view
+            const shortDescription = punishment.Description && punishment.Description.length > 120 
+                ? punishment.Description.substring(0, 120) + '...'
+                : punishment.Description || 'No description available.';
+            
+            card.innerHTML = `
+                <div class="item-header">
+                    <div>
+                        <div class="item-title">${punishment.Name}</div>
+                        <div class="item-author">by ${punishment.author || 'Unknown'}</div>
+                    </div>
+                </div>
+                <div class="tags">
+                    ${punishment.tags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    ${punishment.tags.length > 3 ? `<span class="tag">+${punishment.tags.length - 3} more</span>` : ''}
+                </div>
+                <div class="item-description">${shortDescription}</div>
+                <div style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #6c757d;">
+                    <i class="fas fa-mouse-pointer"></i> Click for details
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Update count functions
+        function updateGamesCount() {
+            const count = filteredGamesData.length;
+            const total = gamesData.length;
+            document.getElementById('games-count').textContent = 
+                `Showing ${count} of ${total} games`;
+        }
+
+        function updatePunishmentsCount() {
+            const count = filteredPunishmentsData.length;
+            const total = punishmentsData.length;
+            document.getElementById('punishments-count').textContent = 
+                `Showing ${count} of ${total} punishments`;
+        }
+
+        // Utility functions
+        function hideLoading(type) {
+            document.getElementById(type + '-loading').style.display = 'none';
+        }
+
+        function showError(type, message) {
+            const errorElement = document.getElementById(type + '-error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        // Game detail page functions
+        function showGameDetailPage(game) {
+            const mainContent = document.querySelector('.container');
+            const detailPage = document.getElementById('gameDetailPage');
+            const title = document.getElementById('gameDetailTitle');
+            const content = document.getElementById('gameDetailContent');
+
+            // Hide main content and show detail page
+            mainContent.style.display = 'none';
+            detailPage.style.display = 'block';
+            document.body.style.overflow = 'auto';
+
+            title.textContent = game.Name;
+
+            const peopleRange = game["Num of people min"] && game["Num of people maximum"] 
+                ? `${game["Num of people min"]}-${game["Num of people maximum"]} people`
+                : game["Num of people min"] 
+                    ? `${game["Num of people min"]}+ people`
+                    : game["Num of people maximum"]
+                        ? `Up to ${game["Num of people maximum"]} people`
+                        : 'Any number of people';
+
+            const recommendedPunishments = getRecommendedPunishments(game);
+
+            content.innerHTML = `
+                <div class="game-detail-meta">
+                    <div class="game-detail-meta-item">
+                        <i class="fas fa-user"></i>
+                        <span class="game-detail-meta-value">${game.author || 'Unknown'}</span>
+                    </div>
+                    <div class="game-detail-meta-item">
+                        <i class="fas fa-users"></i>
+                        <span class="game-detail-meta-value">${peopleRange}</span>
+                    </div>
+                    <div class="game-detail-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span class="game-detail-meta-value">${game["date added"] || 'Unknown'}</span>
+                    </div>
+                    ${game["Difficulty Level"] ? `
+                    <div class="game-detail-meta-item">
+                        <i class="fas fa-signal"></i>
+                        <span class="game-detail-meta-value">${game["Difficulty Level"]}</span>
+                    </div>
+                    ` : ''}
+                </div>
+
+                <div class="game-detail-section">
+                    <h2><i class="fas fa-tags"></i> Tags</h2>
+                    <div class="game-detail-tags">
+                        ${game.tags.map(tag => `<span class="game-detail-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="subtle-suggestion">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdd7DTcltvhSzU5f8GFEiTfVcyB9RKK6HXHGez3ucv_V78FWw/viewform?usp=pp_url&entry.1157827408=${encodeURIComponent(game.Name)}" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="suggest-link">
+                        <i class="fas fa-plus"></i>
+                        Add Game suggestions/links
+                    </a>
+                </div>
+
+                ${game.Links && game.Links.length > 0 ? `
+                <div class="collapsible-section">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        Related Links (${game.Links.length})
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="links-list">
+                            ${game.Links.map(link => {
+                                // Clean and validate the link
+                                let cleanLink = link.trim();
+                                if (!cleanLink.startsWith('http://') && !cleanLink.startsWith('https://')) {
+                                    cleanLink = 'https://' + cleanLink;
+                                }
+                                
+                                // Get a display name for the link
+                                let displayName = link.trim();
+                                try {
+                                    const url = new URL(cleanLink);
+                                    displayName = url.hostname.replace('www.', '') + (url.pathname !== '/' ? url.pathname : '');
+                                } catch (e) {
+                                    displayName = link.trim();
+                                }
+                                
+                                return `<a href="${cleanLink}" target="_blank" rel="noopener noreferrer" class="game-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    ${displayName}
+                                </a>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
+                ${game.Suggestions && game.Suggestions.length > 0 ? `
+                <div class="collapsible-section">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        Suggestions (${game.Suggestions.length})
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="links-list">
+                            ${game.Suggestions.map(suggestion => {
+                                // Check if suggestion is a link or just text
+                                const isLink = suggestion.includes('http') || suggestion.includes('www.') || suggestion.includes('.com') || suggestion.includes('.org');
+                                
+                                if (isLink) {
+                                    // Treat as link
+                                    let cleanLink = suggestion.trim();
+                                    if (!cleanLink.startsWith('http://') && !cleanLink.startsWith('https://')) {
+                                        cleanLink = 'https://' + cleanLink;
+                                    }
+                                    
+                                    let displayName = suggestion.trim();
+                                    try {
+                                        const url = new URL(cleanLink);
+                                        displayName = url.hostname.replace('www.', '') + (url.pathname !== '/' ? url.pathname : '');
+                                    } catch (e) {
+                                        displayName = suggestion.trim();
+                                    }
+                                    
+                                    return `<a href="${cleanLink}" target="_blank" rel="noopener noreferrer" class="game-link">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        ${displayName}
+                                    </a>`;
+                                } else {
+                                    // Treat as text suggestion
+                                    return `<div class="suggestion-item">
+                                        <i class="fas fa-lightbulb"></i>
+                                        ${suggestion.trim()}
+                                    </div>`;
+                                }
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="collapsible-section">
+                    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                        How to Play
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="collapsible-content">
+                        <div class="game-detail-description">${game.Description || 'No description available.'}</div>
+                    </div>
+                </div>
+
+                ${game["Need punishments"] && game["Need punishments"].toLowerCase() === 'yes' ? `
+                <div class="game-detail-section">
+                    <div class="game-recommended-punishments">
+                        <h2>Suitable Punishments</h2>
+                        
+                        <div class="punishment-filters">
+                            <h3>Filter</h3>
+                            <div class="punishment-filter-row">
+                                <div class="punishment-filter-group">
+                                    <input type="text" id="game-punishment-search" class="filter-input" placeholder="🔍 Search punishments...">
+                                </div>
+                                <div class="punishment-filter-group tags-group">
+                                    <div class="tags-header">🏷️ Tags</div>
+                                    <div id="game-punishment-tags" class="tags-container"></div>
+                                </div>
+                                <button class="clear-filters-compact" onclick="clearGamePunishmentFilters()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="punishment-results-header">
+                            <div class="punishment-count" id="gamePunishmentCount">Loading punishments...</div>
+                            <button class="random-punishment-btn" onclick="selectRandomGamePunishment()">
+                                <i class="fas fa-dice"></i> Random
+                            </button>
+                        </div>
+
+                        <div class="game-punishment-grid" id="gamePunishmentGrid">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            // Initialize punishment filtering for this game (only if needed)
+            if (game["Need punishments"] && game["Need punishments"].toLowerCase() === 'yes') {
+                initializeGamePunishmentFilters(game);
+            }
+            
+            // Scroll to top of detail page
+            detailPage.scrollTop = 0;
+        }
+
+        function goBackToList() {
+            // Update URL to remove game parameter
+            updateURL({ tab: 'games' });
+            showMainView();
+        }
+
+        // Game punishment filtering
+        let currentGame = null;
+        let filteredGamePunishments = [];
+
+        function initializeGamePunishmentFilters(game) {
+            currentGame = game;
+            
+            // Get punishments that match game context
+            const contextualPunishments = getContextualPunishments(game);
+            filteredGamePunishments = contextualPunishments;
+            
+            // Populate tags dropdown for punishments
+            populateGamePunishmentTags(contextualPunishments);
+            
+            // Add event listeners
+            const searchInput = document.getElementById('game-punishment-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', filterGamePunishments);
+            }
+
+            // Initialize tags dropdown
+            const tagsHeader = document.querySelector('#game-punishment-tags').parentElement.querySelector('.tags-header');
+            const tagsContainer = document.getElementById('game-punishment-tags');
+            
+            if (tagsHeader && tagsContainer) {
+                tagsHeader.addEventListener('click', () => {
+                    tagsContainer.classList.toggle('open');
+                });
+            }
+            
+            renderGamePunishments();
+            updateGamePunishmentCount();
+        }
+
+        function getContextualPunishments(game) {
+            const gameTagsLower = game.tags.map(tag => tag.toLowerCase());
+            
+            // Filter punishments that are contextually appropriate
+            return punishmentsData.filter(punishment => {
+                const punishmentTagsLower = punishment.tags.map(tag => tag.toLowerCase());
+                
+                // Include punishments that share at least one relevant tag
+                const hasSharedTag = gameTagsLower.some(gameTag => 
+                    punishmentTagsLower.some(punishmentTag => 
+                        gameTag === punishmentTag || 
+                        (gameTag.includes('online') && punishmentTag.includes('online')) ||
+                        (gameTag.includes('offline') && punishmentTag.includes('offline')) ||
+                        (gameTag.includes('indoor') && punishmentTag.includes('indoor')) ||
+                        (gameTag.includes('outdoor') && punishmentTag.includes('outdoor'))
+                    )
+                );
+                
+                // Always include safe punishments
+                const isSafe = punishmentTagsLower.includes('safe') || punishmentTagsLower.includes('mild');
+                
+                return hasSharedTag || isSafe;
+            });
+        }
+
+        function populateGamePunishmentTags(punishments) {
+            const allTags = new Set();
+            punishments.forEach(punishment => {
+                if (punishment.tags && Array.isArray(punishment.tags)) {
+                    punishment.tags.forEach(tag => {
+                        if (tag.trim()) {
+                            allTags.add(tag.trim().toLowerCase());
+                        }
+                    });
+                }
+            });
+
+            const sortedTags = Array.from(allTags).sort();
+            const container = document.getElementById('game-punishment-tags');
+            
+            if (container) {
+                container.innerHTML = '';
+                
+                sortedTags.forEach(tag => {
+                    const checkboxDiv = document.createElement('div');
+                    checkboxDiv.className = 'tag-checkbox';
+                    
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.id = `game-punishment-tag-${tag}`;
+                    checkbox.value = tag;
+                    checkbox.addEventListener('change', filterGamePunishments);
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = `game-punishment-tag-${tag}`;
+                    label.textContent = tag.charAt(0).toUpperCase() + tag.slice(1);
+                    
+                    checkboxDiv.appendChild(checkbox);
+                    checkboxDiv.appendChild(label);
+                    container.appendChild(checkboxDiv);
+                });
+            }
+        }
+
+        function filterGamePunishments() {
+            if (!currentGame) return;
+            
+            const searchTerm = document.getElementById('game-punishment-search').value;
+            const tagsContainer = document.getElementById('game-punishment-tags');
+            const selectedTags = Array.from(tagsContainer.querySelectorAll('input[type="checkbox"]:checked'))
+                .map(checkbox => checkbox.value.toLowerCase());
+
+            // Update URL with current game and punishment filters
+            const gameId = generateGameId(currentGame);
+            const urlParams = { tab: 'games', game: gameId };
+            if (searchTerm) urlParams['punishment-search'] = searchTerm;
+            if (selectedTags.length > 0) urlParams['punishment-tags'] = selectedTags.join(',');
+            updateURL(urlParams);
+
+            const searchTermLower = searchTerm.toLowerCase();
+            const contextualPunishments = getContextualPunishments(currentGame);
+            
+            filteredGamePunishments = contextualPunishments.filter(punishment => {
+                const matchesSearch = !searchTermLower || punishment.Name.toLowerCase().includes(searchTermLower);
+                const matchesTags = selectedTags.length === 0 || selectedTags.every(selectedTag => 
+                    punishment.tags && punishment.tags.some(punishmentTag => punishmentTag.toLowerCase().includes(selectedTag))
+                );
+
+                return matchesSearch && matchesTags;
+            });
+
+            renderGamePunishments();
+            updateGamePunishmentCount();
+        }
+
+        function clearGamePunishmentFilters() {
+            document.getElementById('game-punishment-search').value = '';
+            const tagsContainer = document.getElementById('game-punishment-tags');
+            tagsContainer.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            tagsContainer.classList.remove('open');
+            
+            // Update URL to clear punishment filters but keep game
+            const gameId = generateGameId(currentGame);
+            updateURL({ tab: 'games', game: gameId });
+            
+            filterGamePunishments();
+        }
+
+        function renderGamePunishments() {
+            const container = document.getElementById('gamePunishmentGrid');
+            if (!container) return;
+            
+            container.innerHTML = '';
+
+            filteredGamePunishments.forEach(punishment => {
+                const card = document.createElement('div');
+                card.className = 'game-punishment-card';
+                card.addEventListener('click', () => showPunishmentModal(punishment));
+                
+                card.innerHTML = `
+                    <div class="game-punishment-name">
+                        ${punishment.Name}
+                        <div class="game-punishment-tags">
+                            ${punishment.tags.slice(0, 3).map(tag => `<span class="game-punishment-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function updateGamePunishmentCount() {
+            const countElement = document.getElementById('gamePunishmentCount');
+            if (countElement && currentGame) {
+                const total = getContextualPunishments(currentGame).length;
+                const filtered = filteredGamePunishments.length;
+                countElement.textContent = `Showing ${filtered} of ${total} suitable punishments`;
+            }
+        }
+
+        function selectRandomGamePunishment() {
+            if (filteredGamePunishments.length === 0) {
+                alert('No punishments match your current filters. Try adjusting your search criteria.');
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * filteredGamePunishments.length);
+            const container = document.getElementById('gamePunishmentGrid');
+            const cards = container.querySelectorAll('.game-punishment-card');
+            
+            if (cards[randomIndex]) {
+                // Remove any existing highlights
+                cards.forEach(card => card.classList.remove('highlighted'));
+                
+                // Add highlight to the random item
+                cards[randomIndex].classList.add('highlighted');
+                
+                // Scroll to the item
+                cards[randomIndex].scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+                
+                // Remove highlight after animation
+                setTimeout(() => {
+                    cards[randomIndex].classList.remove('highlighted');
+                }, 3000);
+            }
+        }
+
+        function showPunishmentModal(punishment) {
+            const modal = document.getElementById('detailModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            title.textContent = punishment.Name;
+
+            body.innerHTML = `
+                <div class="modal-meta">
+                    <div class="modal-meta-item">
+                        <i class="fas fa-user"></i>
+                        <span class="modal-meta-value">${punishment.author || 'Unknown'}</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <span class="modal-meta-value">${punishment["date added"] || 'Unknown'}</span>
+                    </div>
+                    ${punishment["Safety Level"] ? `
+                    <div class="modal-meta-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span class="modal-meta-value">${punishment["Safety Level"]}</span>
+                    </div>
+                    ` : ''}
+                    ${punishment["Age Appropriateness"] ? `
+                    <div class="modal-meta-item">
+                        <i class="fas fa-child"></i>
+                        <span class="modal-meta-value">${punishment["Age Appropriateness"]}</span>
+                    </div>
+                    ` : ''}
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-tags"></i> Tags</h3>
+                    <div class="modal-tags">
+                        ${punishment.tags.map(tag => `<span class="modal-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3><i class="fas fa-fire"></i> Description</h3>
+                    <div class="modal-description">${punishment.Description || 'No description available.'}</div>
+                </div>
+
+                ${punishment["Materials Needed"] ? `
+                <div class="modal-section">
+                    <h3><i class="fas fa-tools"></i> Materials Needed</h3>
+                    <div class="modal-description">${punishment["Materials Needed"]}</div>
+                </div>
+                ` : ''}
+
+                ${punishment["Duration"] ? `
+                <div class="modal-section">
+                    <h3><i class="fas fa-clock"></i> Duration</h3>
+                    <div class="modal-description">${punishment["Duration"]}</div>
+                </div>
+                ` : ''}
+
+                ${punishment["Intensity Warning"] ? `
+                <div class="modal-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Warnings</h3>
+                    <div class="modal-description" style="background: #fff3cd; border-left-color: #ffc107;">
+                        ${punishment["Intensity Warning"]}
+                    </div>
+                </div>
+                ` : ''}
+            `;
+
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Get recommended punishments based on game tags and player count
+        function getRecommendedPunishments(game) {
+            const gameTagsLower = game.tags.map(tag => tag.toLowerCase());
+            const playerCount = game["Num of people min"] || 1;
+            
+            // Score punishments based on tag matches and suitability
+            const scoredPunishments = punishmentsData.map(punishment => {
+                let score = 0;
+                const punishmentTagsLower = punishment.tags.map(tag => tag.toLowerCase());
+                
+                // Tag matching
+                gameTagsLower.forEach(gameTag => {
+                    if (punishmentTagsLower.includes(gameTag)) {
+                        score += 3; // Exact match
+                    }
+                    // Partial matches
+                    punishmentTagsLower.forEach(punishmentTag => {
+                        if (gameTag.includes(punishmentTag) || punishmentTag.includes(gameTag)) {
+                            score += 1;
+                        }
+                    });
+                });
+
+                // Boost score for appropriate setting matches
+                if (gameTagsLower.includes('online') && punishmentTagsLower.includes('online')) score += 5;
+                if (gameTagsLower.includes('offline') && punishmentTagsLower.includes('offline')) score += 5;
+                if (gameTagsLower.includes('public') && punishmentTagsLower.includes('public')) score += 3;
+                if (gameTagsLower.includes('indoor') && punishmentTagsLower.includes('indoor')) score += 2;
+                if (gameTagsLower.includes('outdoor') && punishmentTagsLower.includes('outdoor')) score += 2;
+
+                // Prefer safe punishments for party games
+                if (gameTagsLower.includes('party') && punishmentTagsLower.includes('safe')) score += 2;
+
+                return { punishment, score };
+            });
+
+            // Return top 3-5 recommended punishments
+            return scoredPunishments
+                .filter(item => item.score > 0)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5)
+                .map(item => item.punishment);
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('detailModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Collapsible sections
+        function toggleCollapsible(header) {
+            const content = header.nextElementSibling;
+            const isOpen = content.classList.contains('open');
+            
+            if (isOpen) {
+                content.classList.remove('open');
+                header.classList.remove('open');
+            } else {
+                content.classList.add('open');
+                header.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
