@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Games Arena - Catalog</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S208XP2FJ9"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        
+        gtag('config', 'G-S208XP2FJ9');
+    </script>
     <style>
         * {
             margin: 0;
@@ -715,21 +725,28 @@
         }
 
         .suggest-link {
+            background: #f3f4f6;
             color: #6b7280;
             text-decoration: none;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            transition: color 0.2s ease;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+            font-weight: 500;
         }
 
         .suggest-link:hover {
+            background: #ede9fe;
             color: #7c3aed;
+            border-color: #c4b5fd;
         }
 
         .suggest-link i {
-            font-size: 0.7rem;
+            font-size: 0.8rem;
         }
 
         /* About Page Styles */
@@ -873,6 +890,115 @@
 
         .tech-item:last-child {
             margin-bottom: 0;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: #1f2937;
+            color: #d1d5db;
+            margin-top: 60px;
+            padding: 40px 0 20px 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: #f9fafb;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-section h3 i {
+            color: #7c3aed;
+        }
+
+        .footer-section h4 {
+            color: #e5e7eb;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-section h4 i {
+            color: #7c3aed;
+            font-size: 0.9rem;
+        }
+
+        .footer-section p {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-list li {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .footer-list li::before {
+            content: '•';
+            color: #7c3aed;
+            position: absolute;
+            left: 0;
+        }
+
+        .footer-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #7c3aed;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #6b7280;
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 0 16px;
+            }
+            
+            .footer {
+                padding: 30px 0 15px 0;
+                margin-top: 40px;
+            }
         }
 
         .game-recommended-punishments {
@@ -1633,11 +1759,11 @@
             </div>
             
             <div class="footer-section">
-                <h4><i class="fas fa-code"></i> Tech</h4>
+                <h4><i class="fab fa-github"></i> Open Source</h4>
                 <ul class="footer-list">
-                    <li>Google Sheets integration</li>
-                    <li>Static web app</li>
-                    <li>No server required</li>
+                    <li><a href="https://github.com/Rajesh-Khanna/Game-Arena" target="_blank" rel="noopener noreferrer" class="footer-link">View on GitHub</a></li>
+                    <li><a href="https://github.com/Rajesh-Khanna/Game-Arena/issues" target="_blank" rel="noopener noreferrer" class="footer-link">Report Issues</a></li>
+                    <li><a href="https://github.com/Rajesh-Khanna/Game-Arena/discussions" target="_blank" rel="noopener noreferrer" class="footer-link">Give Feedback</a></li>
                 </ul>
             </div>
         </div>
